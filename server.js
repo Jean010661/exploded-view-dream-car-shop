@@ -238,4 +238,11 @@ app.post('/api/checkout', async (req,res) => {
     res.json({url:session.url});
   }catch(err){res.status(err.message==='Invalid cart item.'||err.message==='Invalid product type.'||err.message==='Select a valid t-shirt size.'?400:500).json({error:err.message||'Checkout failed.'});}
 });
+// --- Return policy page ---------------------------------------------------
+// Serves the return policy at /return-policy (linked from the footer and
+// required by Google Merchant Center).
+app.get('/return-policy', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'return-policy.html'));
+});
+// --- End return policy ----------------------------------------------------
 app.listen(process.env.PORT||3000,()=>console.log('Exploded View Vehicle Shop server running'));
